@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discover Diakopto | Premium Digital Ecosystem</title>
+    <meta name="description" content="Ο ολοκληρωμένος τουριστικός οδηγός και τοπικό digital ecosystem για το Διακοπτό και την ευρύτερη περιοχή.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1E3A5F;
+            --primary-dark: #12243d;
+            --secondary: #C89B3C;
+            --secondary-light: #e6b64f;
+            --bg-light: #F7F7F7;
+            --text-main: #333333;
+            --text-light: #666666;
+            --white: #FFFFFF;
+            --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 10px 20px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.12);
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--primary);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 0;
+            transition: var(--transition);
+            background: transparent;
+        }
+
+        header.scrolled {
+            background: rgba(30, 58, 95, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--white);
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-family: 'Outfit', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(200, 155, 60, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-light);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(200, 155, 60, 0.4);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--white);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .btn-dark {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-dark:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(30, 58, 95, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 700px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('assets/images/hero_diakopto.png');
+            background-size: cover;
+            background-position: center;
+            z-index: -2;
+            transform: scale(1.05);
+            animation: kenburns 20s ease-out infinite alternate;
+        }
+
+        @keyframes kenburns {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(30,58,95,0.9) 0%, rgba(30,58,95,0.4) 100%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            color: var(--white);
+            max-width: 800px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(200, 155, 60, 0.2);
+            border: 1px solid var(--secondary);
+            color: var(--secondary);
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        .hero-title span {
+            color: var(--secondary);
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            font-weight: 300;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+            max-width: 600px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* Sections */
+        section {
+            padding: 8rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-light);
+        }
+
+        .bg-white {
+            background-color: var(--white);
+        }
+
+        /* About Ecosystem */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            transition: var(--transition);
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(30,58,95,0.4), transparent);
+            pointer-events: none;
+        }
+
+        .about-content h3 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-content p {
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            color: var(--text-light);
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .feature-list li {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 1rem;
+            font-weight: 500;
+            color: var(--primary);
+        }
+
+        .feature-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Domains */
+        .domains-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .domain-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .domain-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--secondary);
+            transform: scaleX(0);
+            transition: var(--transition);
+            transform-origin: left;
+        }
+
+        .domain-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .domain-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .domain-card h4 {
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+
+        /* Services / Pillars */
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .pillar-card {
+            background: var(--bg-light);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: var(--transition);
+            height: 100%;
+        }
+
+        .pillar-card:hover {
+            background: var(--white);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-10px);
+        }
+
+        .pillar-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(30, 58, 95, 0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2.5rem;
+            color: var(--secondary);
+            transition: var(--transition);
+        }
+
+        .pillar-card:hover .pillar-icon {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .pillar-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .pillar-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Capabilities & Benefits */
+        .capabilities-wrapper {
+            background: var(--primary);
+            color: var(--white);
+            border-radius: 30px;
+            padding: 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .capabilities-wrapper .section-title {
+            color: var(--white);
+        }
+
+        .cap-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .cap-item h4 {
+            color: var(--secondary);
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .cap-item ul {
+            list-style: none;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .cap-item ul li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .cap-item ul li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+        }
+
+        /* Development Strategy & Revenue */
+        .strategy-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .strategy-box {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-sm);
+            border-left: 4px solid var(--primary);
+        }
+
+        .strategy-box.gold-border {
+            border-left-color: var(--secondary);
+        }
+
+        .strategy-box h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(rgba(30, 58, 95, 0.85), rgba(18, 36, 61, 0.9)), url('assets/images/alexa_paralia.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 6rem 0;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .cta-section h2 {
+            color: var(--white);
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Footer */
+        footer {
+            background: #0a1422;
+            color: rgba(255,255,255,0.7);
+            padding: 4rem 0 2rem;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo span {
+            color: var(--secondary);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-title { font-size: 3.5rem; }
+            .pillars-grid, .cap-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; } /* Add mobile menu later if needed */
+            .hero-title { font-size: 2.5rem; }
+            .about-grid, .strategy-grid { grid-template-columns: 1fr; }
+            .pillars-grid, .cap-grid { grid-template-columns: 1fr; }
+            .capabilities-wrapper { padding: 3rem 2rem; }
+            section { padding: 5rem 0; }
+        }
+
+        /* Animations */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <header id="header">
+        <div class="container nav-container">
+            <div class="logo">Discover<span>Diakopto</span></div>
+            <nav class="nav-links">
+                <a href="#about">Το Όραμα</a>
+                <a href="#ecosystem">Οικοσύστημα</a>
+                <a href="#pillars">Πυλώνες</a>
+                <a href="#strategy">Στρατηγική</a>
+            </nav>
+            <a href="#contact" class="btn btn-primary" style="padding: 0.6rem 1.5rem; font-size: 0.85rem;">Συνεργασια</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="container relative z-10">
+            <div class="hero-content fade-up visible">
+                <div class="hero-badge">Project Presentation</div>
+                <h1 class="hero-title">Ο Απόλυτος <span>Ψηφιακός Προορισμός</span> για το Διακοπτό.</h1>
+                <p class="hero-subtitle">Ένα premium τοπικό digital ecosystem που αναδεικνύει τον τουρισμό, τον πολιτισμό, τον Οδοντωτό και την επιχειρηματικότητα της περιοχής.</p>
+                <div class="hero-actions">
+                    <a href="#about" class="btn btn-primary">Γνωρίστε το Project</a>
+                    <a href="#contact" class="btn btn-outline">Γίνετε Συνεργάτης</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="bg-white">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content fade-up">
+                    <div class="hero-badge" style="color: var(--primary); border-color: var(--primary);">Τι ειναι το Discover Diakopto</div>
+                    <h3>Δεν είναι απλά ένα site.<br>Είναι ένα <span style="color: var(--secondary);">Τοπικό Digital Hub</span>.</h3>
+                    <p>Το <strong>Discover Diakopto</strong> αποτελεί έναν ολοκληρωμένο ψηφιακό κόμβο που συνδέει αρμονικά τους επισκέπτες, τις τοπικές επιχειρήσεις, τους παραγωγούς, τους φορείς και τους χορηγούς.</p>
+                    <p>Στόχος μας είναι η συνολική ανάδειξη του Διακοπτού, του ιστορικού Οδοντωτού, του επιβλητικού Βουραϊκού, καθώς και της πλούσιας τοπικής παραγωγής και του πολιτισμού.</p>
+                    
+                    <ul class="feature-list">
+                        <li>Ολοκληρωμένος Τουριστικός Οδηγός</li>
+                        <li>Προβολή Τοπικών Επιχειρήσεων (Καταλύματα, Εστίαση, Υπηρεσίες)</li>
+                        <li>Κομβικό Σημείο για τον Οδοντωτό & Βουραϊκό</li>
+                        <li>Marketplace & eShop Τοπικών Προϊόντων</li>
+                    </ul>
+                </div>
+                <div class="about-image fade-up">
+                    <img src="assets/images/alex1s.jpg" alt="Digital Ecosystem Hub">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ecosystem">
+        <div class="container">
+            <div class="section-header fade-up">
+                <h2 class="section-title">Η Ψηφιακή μας Ταυτότητα</h2>
+                <p class="section-subtitle">Ένα ισχυρό δίκτυο από premium domains που θωρακίζει το brand της περιοχής και κυριαρχεί στα αποτελέσματα αναζήτησης.</p>
+            </div>
+            
+            <div class="domains-grid fade-up">
+                <div class="domain-card"><h4>discoverdiakopto.gr</h4></div>
+                <div class="domain-card"><h4>visit-diakopto.gr</h4></div>
+                <div class="domain-card"><h4>mydiakopto.gr</h4></div>
+                <div class="domain-card"><h4>diakoptoguide.gr</h4></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pillars" class="bg-white">
+        <div class="container">
+            <div class="section-header fade-up">
+                <h2 class="section-title">Οι Πυλώνες του Οικοσυστήματος</h2>
+                <p class="section-subtitle">Τρεις βασικοί άξονες που δημιουργούν αξία για όλους τους συμμετέχοντες.</p>
+            </div>
+
+            <div class="pillars-grid fade-up">
+                <div class="pillar-card">
+                    <div class="pillar-icon">🗺️</div>
+                    <h4>Τουριστικός Οδηγός</h4>
+                    <p>Πλήρης παρουσίαση αξιοθέατων, δραστηριοτήτων, διαδρομών και πολιτιστικών μνημείων. Premium παρουσίαση του Οδοντωτού σιδηρόδρομου και του φαραγγιού του Βουραϊκού.</p>
+                </div>
+                <div class="pillar-card">
+                    <div class="pillar-icon">🏪</div>
+                    <h4>Business Directory</h4>
+                    <p>Αναλυτικός οδηγός τοπικών επιχειρήσεων, ξενοδοχείων, εστιατορίων και υπηρεσιών με premium προφίλ, δυνατότητες κρατήσεων και άμεση επικοινωνία.</p>
+                </div>
+                <div class="pillar-card">
+                    <div class="pillar-icon">🛍️</div>
+                    <h4>Κοινοπραξία eShop</h4>
+                    <p>Ένα σύγχρονο marketplace αφιερωμένο στα τοπικά προϊόντα. Ενώνουμε τους παραγωγούς της Αιγιάλειας κάτω από ένα ισχυρό ψηφιακό brand.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="marketplace">
+        <div class="container">
+            <div class="about-grid" style="direction: rtl;">
+                <div class="about-content fade-up" style="direction: ltr;">
+                    <div class="hero-badge" style="color: var(--primary); border-color: var(--primary);">Τοπικα Προϊοντα</div>
+                    <h3>Αναδεικνύοντας τον Πλούτο της Αιγιάλειας.</h3>
+                    <p>Μέσω του <strong>Discover Diakopto</strong>, δημιουργούμε μια σύγχρονη κοινοπραξία / eShop που δίνει φωνή στους τοπικούς παραγωγούς.</p>
+                    <p>Κρασί, ελαιόλαδο, μέλι και παραδοσιακά προϊόντα αποκτούν ένα premium ψηφιακό ράφι, προσβάσιμο σε επισκέπτες από όλο τον κόσμο, δημιουργώντας νέες ροές εσόδων και εξωστρέφεια για την τοπική οικονομία.</p>
+                </div>
+                <div class="about-image fade-up" style="direction: ltr;">
+                    <img src="assets/images/alexa_topika-proionta.webp" alt="Τοπικά Προϊόντα Αιγιάλειας">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="dining" class="bg-white">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content fade-up">
+                    <div class="hero-badge" style="color: var(--primary); border-color: var(--primary);">Γευσεις &amp; Εστιαση</div>
+                    <h3>Αυθεντική Γαστρονομία<br>με Θέα.</h3>
+                    <p>Ανακαλύψτε τις καλύτερες επιλογές εστίασης στο Διακοπτό και την ευρύτερη περιοχή. Από παραδοσιακές ταβέρνες πάνω στο κύμα που προσφέρουν ολόφρεσκο ψάρι, μέχρι premium εστιατόρια με δημιουργική ελληνική κουζίνα.</p>
+                    <p>Κάθε γεύμα εδώ είναι μια εμπειρία που συνδυάζει τα αγνά τοπικά υλικά της Αιγιάλειας με τη μαγευτική θέα της θάλασσας ή του βουνού.</p>
+                </div>
+                <div class="about-image fade-up">
+                    <img src="assets/images/dining.png" alt="Εστιατόρια και Ταβέρνες στο Διακοπτό">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="accommodation">
+        <div class="container">
+            <div class="about-grid" style="direction: rtl;">
+                <div class="about-content fade-up" style="direction: ltr;">
+                    <div class="hero-badge" style="color: var(--primary); border-color: var(--primary);">Διαμονη &amp; Φιλοξενια</div>
+                    <h3>Η Τέλεια Βάση για την<br>Εξόρμησή σας.</h3>
+                    <p>Βρείτε το ιδανικό κατάλυμα που ταιριάζει στις ανάγκες σας. Το Διακοπτό προσφέρει μια ευρεία γκάμα επιλογών, από πολυτελή ξενοδοχεία και boutique ξενώνες, μέχρι φιλόξενα ενοικιαζόμενα δωμάτια.</p>
+                    <p>Ξυπνήστε με τον ήχο των κυμάτων, χαλαρώστε στα άνετα μπαλκόνια με θέα, και απολαύστε την ξακουστή ελληνική φιλοξενία στο μέγιστο.</p>
+                </div>
+                <div class="about-image fade-up" style="direction: ltr;">
+                    <img src="assets/images/accommodation.png" alt="Διαμονή και Ξενοδοχεία στο Διακοπτό">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="attractions" class="bg-white">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content fade-up">
+                    <div class="hero-badge" style="color: var(--primary); border-color: var(--primary);">Αξιοθεατα &amp; Δραστηριοτητες</div>
+                    <h3>Εξερευνήστε ένα Μαγευτικό<br>Φυσικό Τοπίο.</h3>
+                    <p>Η περιοχή του Διακοπτού είναι γεμάτη κρυμμένους θησαυρούς. Ανεβείτε στον ιστορικό Οδοντωτό Σιδηρόδρομο και διασχίστε το επιβλητικό Φαράγγι του Βουραϊκού, μια από τις θεαματικότερες διαδρομές της Ευρώπης.</p>
+                    <p>Επισκεφθείτε βυζαντινά μοναστήρια, περπατήστε σε σκιερά μονοπάτια, και ζήστε αξέχαστες εμπειρίες εναλλακτικού τουρισμού στη φύση της Αχαΐας.</p>
+                </div>
+                <div class="about-image fade-up">
+                    <img src="assets/images/attractions.png" alt="Αξιοθέατα και Οδοντωτός Βουραϊκού">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="dining-traditional">
+        <div class="container">
+            <div class="about-grid" style="direction: rtl;">
+                <div class="about-content fade-up" style="direction: ltr;">
+                    <div class="hero-badge" style="color: var(--primary); border-color: var(--primary);">Παραδοσιακα Καφενεια &amp; Ταβερνες</div>
+                    <h3>Γεύσεις που Ξυπνούν<br>Αναμνήσεις.</h3>
+                    <p>Η γαστρονομική σκηνή της περιοχής δεν σταματά στο fine dining. Επισκεφθείτε τα γραφικά καφενεία και τις παραδοσιακές ταβέρνες στα ορεινά χωριά του Διακοπτού για μια γνήσια, αυθεντική εμπειρία.</p>
+                    <p>Δοκιμάστε ντόπια κρέατα, χειροποίητες πίτες και ντόπιο κρασί κάτω από την κληματαριά, σε ένα φιλικό, ζεστό περιβάλλον που σε κάνει να νιώθεις ντόπιος.</p>
+                </div>
+                <div class="about-image fade-up" style="direction: ltr;">
+                    <img src="assets/images/dining2.png" alt="Παραδοσιακή Ταβέρνα στο Διακοπτό">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="accommodation-traditional" class="bg-white">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content fade-up">
+                    <div class="hero-badge" style="color: var(--primary); border-color: var(--primary);">Ορεινοι Ξενωνες</div>
+                    <h3>Ηρεμία και Ζεστασιά<br>στη Φύση.</h3>
+                    <p>Για όσους αναζητούν την απόλυτη χαλάρωση μακριά από τη βουή της πόλης, οι πετρόχτιστοι ορεινοί ξενώνες της περιοχής προσφέρουν το ιδανικό καταφύγιο.</p>
+                    <p>Απολαύστε τη θαλπωρή του τζακιού τον χειμώνα ή τη δροσιά του βουνού το καλοκαίρι, σε καταλύματα που σέβονται την παραδοσιακή αρχιτεκτονική και προσφέρουν όλες τις σύγχρονες ανέσεις.</p>
+                </div>
+                <div class="about-image fade-up">
+                    <img src="assets/images/accommodation2.png" alt="Ορεινός Παραδοσιακός Ξενώνας">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="attractions-cultural">
+        <div class="container">
+            <div class="about-grid" style="direction: rtl;">
+                <div class="about-content fade-up" style="direction: ltr;">
+                    <div class="hero-badge" style="color: var(--primary); border-color: var(--primary);">Θρησκευτικος Τουρισμος &amp; Πολιτισμος</div>
+                    <h3>Ταξίδι στην Ιστορία<br>της Αχαΐας.</h3>
+                    <p>Ανακαλύψτε την πλούσια πολιτιστική και θρησκευτική κληρονομιά της περιοχής. Από το ιστορικό Μέγα Σπήλαιο και την Αγία Λαύρα, μέχρι τα μικρά βυζαντινά εκκλησάκια κρυμμένα στα βουνά.</p>
+                    <p>Κάθε γωνιά της περιοχής κρύβει μνημεία απαράμιλλης ομορφιάς που μαρτυρούν τη μακραίωνη ιστορία του τόπου, αποτελώντας πόλο έλξης για επισκέπτες από όλο τον κόσμο.</p>
+                </div>
+                <div class="about-image fade-up" style="direction: ltr;">
+                    <img src="assets/images/attractions2.png" alt="Βυζαντινό Μοναστήρι στην Αχαΐα">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="capabilities">
+        <div class="container">
+            <div class="capabilities-wrapper fade-up">
+                <div class="section-header" style="margin-bottom: 2rem;">
+                    <h2 class="section-title">Δυνατότητες & Οφέλη</h2>
+                    <p class="section-subtitle" style="color: rgba(255,255,255,0.8);">Ένα οικοσύστημα σχεδιασμένο να προσφέρει προστιθέμενη αξία.</p>
+                </div>
+
+                <div class="cap-grid">
+                    <div class="cap-item">
+                        <h4>👩‍🌾 Για Παραγωγούς</h4>
+                        <ul>
+                            <li>Άμεση πρόσβαση σε νέο πελατολόγιο</li>
+                            <li>Premium ψηφιακή παρουσίαση</li>
+                            <li>Κοινές προωθητικές ενέργειες</li>
+                            <li>Μείωση κόστους marketing</li>
+                        </ul>
+                    </div>
+                    <div class="cap-item">
+                        <h4>🏪 Για Επιχειρήσεις</h4>
+                        <ul>
+                            <li>Στοχευμένη προβολή σε τουρίστες</li>
+                            <li>Αύξηση απευθείας κρατήσεων</li>
+                            <li>Συμμετοχή σε τοπικά πακέτα προσφορών</li>
+                            <li>Ενίσχυση brand awareness</li>
+                        </ul>
+                    </div>
+                    <div class="cap-item">
+                        <h4>🎒 Για Επισκέπτες</h4>
+                        <ul>
+                            <li>Όλες οι πληροφορίες σε ένα σημείο</li>
+                            <li>Αυθεντικές τοπικές εμπειρίες</li>
+                            <li>Εύκολη οργάνωση του ταξιδιού</li>
+                            <li>Άμεση αγορά τοπικών προϊόντων</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="strategy" class="bg-white">
+        <div class="container">
+            <div class="section-header fade-up">
+                <h2 class="section-title">Στρατηγική & Βιωσιμότητα</h2>
+                <p class="section-subtitle">Ένα αναπτυξιακό μοντέλο σχεδιασμένο για μακροπρόθεσμη επιτυχία.</p>
+            </div>
+
+            <div class="strategy-grid fade-up">
+                <div class="strategy-box">
+                    <h3>📈 Πηγές Εσόδων</h3>
+                    <p>Το οικοσύστημα διασφαλίζει τη βιωσιμότητά του μέσα από διαφοροποιημένες ροές:</p>
+                    <ul class="feature-list" style="margin-top: 1rem;">
+                        <li>Συνδρομές επιχειρήσεων για Premium προβολή (Featured listings)</li>
+                        <li>Προμήθειες από το eShop / Marketplace τοπικών προϊόντων</li>
+                        <li>Πωλήσεις διαφημιστικού χώρου (Banners, Advertorials)</li>
+                        <li>Χορηγίες από μεγάλους φορείς και εταιρείες</li>
+                        <li>Συνεργασίες Affiliate (π.χ. ενοικιάσεις αυτοκινήτων, tours)</li>
+                    </ul>
+                </div>
+                <div class="strategy-box gold-border">
+                    <h3>🚀 Στρατηγική Ανάπτυξης</h3>
+                    <p>Οδικός χάρτης για την καθιέρωση του brand:</p>
+                    <ul class="feature-list" style="margin-top: 1rem;">
+                        <li><strong>Φάση 1:</strong> Λανσάρισμα του βασικού portal & SEO κυριαρχία.</li>
+                        <li><strong>Φάση 2:</strong> Onboarding τοπικών επιχειρήσεων & παραγωγών.</li>
+                        <li><strong>Φάση 3:</strong> Ενεργοποίηση Marketplace & δυναμικές καμπάνιες Digital Marketing.</li>
+                        <li><strong>Φάση 4:</strong> Δημιουργία Mobile App (MyDiakopto) & προγράμματα loyalty.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="cta-section fade-up">
+        <div class="container">
+            <h2>Γίνετε Μέρος της Εξέλιξης</h2>
+            <p>Το Discover Diakopto αναζητά στρατηγικούς συνεργάτες, οραματιστές επιχειρηματίες και τοπικούς φορείς για να συνδημιουργήσουμε το ψηφιακό μέλλον της περιοχής μας.</p>
+            <a href="mailto:contact@discoverdiakopto.gr" class="btn btn-primary" style="font-size: 1.2rem; padding: 1.2rem 3rem;">Συζητηστε Μαζι Μας</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-logo">Discover<span>Diakopto</span></div>
+            <p style="margin-bottom: 2rem;">Το ολοκληρωμένο ψηφιακό οικοσύστημα για το Διακοπτό, τον Οδοντωτό και τον Βουραϊκό.</p>
+            <p>&copy; 2026 Discover Diakopto. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-up').forEach((el) => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
